@@ -21,6 +21,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.sise.agendaescolar.grupo04.adapter.MenuAdapter;
 import com.sise.agendaescolar.grupo04.model.MenuOption;
 import com.sise.agendaescolar.grupo04.views.curso.CursoActivity;
+import com.sise.agendaescolar.grupo04.views.apunte.ApunteActivity;
 import com.sise.agendaescolar.grupo04.views.curso.AddCursoActivity;
 import com.sise.agendaescolar.grupo04.views.docente.AddDocenteActivity;
 import com.sise.agendaescolar.grupo04.views.docente.EditDocenteActivity;
@@ -73,6 +74,9 @@ public class MainActivity extends AppCompatActivity {
                         // Abrir la lista de cursos
                         Intent intentCursos = new Intent(MainActivity.this, CursoActivity.class);
                         startActivity(intentCursos);
+                        break;
+                    case "Apuntes":
+                        startActivity(new Intent(MainActivity.this, ApunteActivity.class));
                         break;
                     case "Docentes":
                         // Navegación a la carpeta views.docente

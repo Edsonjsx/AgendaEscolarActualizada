@@ -29,6 +29,12 @@
         <activity android:name=".views.docente.AddDocenteActivity" />
         <activity android:name=".views.docente.EditDocenteActivity" />
 
+        <activity
+            android:name=".views.apunte.ApunteActivity"
+            android:exported="false" />
+        <activity android:name=".views.apunte.AddApunteActivity" />
+        <activity android:name=".views.apunte.EditApunteActivity" />
+
     </application>
 
 </manifest>

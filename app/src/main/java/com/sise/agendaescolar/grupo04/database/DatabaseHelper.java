@@ -467,4 +467,30 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         Log.d(TAG, "Apunte eliminado. Filas afectadas: " + rowsDeleted);
     }
 
+    //AGREGUE ESTO
+    public List<Apunte> searchApuntes(String keyword) {
+        List<Apunte> lista = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM apuntes WHERE titulo LIKE ? OR curso LIKE ?",
+                new String[]{"%" + keyword + "%", "%" + keyword + "%"}
+        );
+
+        if (cursor.moveToFirst()) {
+            do {
+                Apunte a = new Apunte();
+                a.setId(cursor.getInt(0));
+                a.setTitulo(cursor.getString(1));
+                a.setContenido(cursor.getString(2));
+                a.setFecha(cursor.getString(3));
+                a.setCurso(cursor.getString(4));
+                lista.add(a);
+            } while (cursor.moveToNext());
+        }
+
+        cursor.close();
+        return lista;
+    }
+
 }
