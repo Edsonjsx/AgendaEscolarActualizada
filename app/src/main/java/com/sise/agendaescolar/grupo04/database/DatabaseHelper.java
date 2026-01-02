@@ -185,6 +185,29 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
 
 
+    // METODO UPDATE PARA DOCENTE
+    public int updateDocente(Docente docente) {
+        SQLiteDatabase db = this.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_DOCENTE_NOMBRE, docente.getNombre());
+        values.put(COLUMN_DOCENTE_CORREO, docente.getCorreo());
+        values.put(COLUMN_DOCENTE_TELEFONO, docente.getTelefono());
+
+        int rowsAffected = db.update(
+                TABLE_DOCENTES,
+                values,
+                COLUMN_DOCENTE_ID + "=?",
+                new String[]{String.valueOf(docente.getId())}
+        );
+
+        db.close();
+        Log.d(TAG, "Docente actualizado. Filas afectadas: " + rowsAffected);
+        return rowsAffected;
+    }
+
+
+
     //METODO PARA CURSOS
 
     public long addCurso(Curso curso) {

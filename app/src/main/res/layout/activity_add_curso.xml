@@ -1,55 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F6F1FA">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Agregar curso"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:paddingBottom="12dp"/>
-
-        <EditText
-            android:id="@+id/etNombreCurso"
+        <!-- CARD CONTENEDORA -->
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Nombre del curso"/>
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp">
 
-        <EditText
-            android:id="@+id/etDescripcionCurso"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Descripción"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
 
-        <EditText
-            android:id="@+id/etDocenteCurso"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Docente"/>
+                <!-- TÍTULO -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Agregar curso"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="#4A2E85"
+                    android:layout_marginBottom="16dp"/>
 
-        <Button
-            android:id="@+id/btnGuardarCurso"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Guardar curso"
-            android:layout_marginTop="16dp"/>
+                <!-- NOMBRE -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Nombre del curso">
 
-        <!-- BOTÓN CANCELAR -->
-        <Button
-            android:id="@+id/btnCancelarCurso"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Cancelar"
-            android:layout_marginTop="8dp"/>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etNombreCurso"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- DESCRIPCIÓN -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Descripción"
+                    android:layout_marginTop="12dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etDescripcionCurso"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- DOCENTE -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Docente"
+                    android:layout_marginTop="12dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etDocenteCurso"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- BOTÓN GUARDAR -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuardarCurso"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Guardar curso"
+                    android:layout_marginTop="20dp"
+                    app:cornerRadius="16dp"/>
+
+                <!-- BOTÓN CANCELAR -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCancelarCurso"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Cancelar"
+                    android:layout_marginTop="10dp"
+                    app:cornerRadius="16dp"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
 </ScrollView>

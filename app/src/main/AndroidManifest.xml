@@ -11,7 +11,7 @@
 
         <!-- CURSO ACTIVITY (LAUNCHER) -->
         <activity
-            android:name=".CursoActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -19,9 +19,15 @@
             </intent-filter>
         </activity>
 
-        <!-- OTRAS ACTIVITIES -->
-        <activity android:name=".AddCursoActivity" />
-        <activity android:name=".EditCursoActivity" />
+        <activity
+            android:name=".views.curso.CursoActivity"
+            android:exported="false" />
+
+        <activity android:name=".views.curso.AddCursoActivity" />
+        <activity android:name=".views.curso.EditCursoActivity" />
+
+        <activity android:name=".views.docente.AddDocenteActivity" />
+        <activity android:name=".views.docente.EditDocenteActivity" />
 
     </application>
 
