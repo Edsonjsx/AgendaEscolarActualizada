@@ -4,8 +4,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,25 +15,30 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.sise.agendaescolar.grupo04.R;
 import com.sise.agendaescolar.grupo04.database.DatabaseHelper;
 import com.sise.agendaescolar.grupo04.model.Apunte;
+import com.sise.agendaescolar.grupo04.model.Curso;
 
-public class EditApunteActivity extends AppCompatActivity{
+import java.util.List;
+
+public class EditApunteActivity extends AppCompatActivity {
 
     private EditText editTextTitulo;
     private EditText editTextContenido;
     private EditText editTextFecha;
-    private EditText editTextCurso;
+    private Spinner spinnerCurso;
     private Button btnActualizar;
     private Button btnCancelar;
 
     private DatabaseHelper databaseHelper;
+    private List<Curso> listaCursos;
     private int apunteId;
+    private int cursoIdSeleccionado;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edit_apunte);
 
-        // 🔹 Botón volver
+        // 🔙 Botón volver
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
@@ -40,11 +47,10 @@ public class EditApunteActivity extends AppCompatActivity{
         editTextTitulo = findViewById(R.id.editTextTitulo);
         editTextContenido = findViewById(R.id.editTextContenido);
         editTextFecha = findViewById(R.id.editTextFecha);
-        editTextCurso = findViewById(R.id.editTextCurso);
+        spinnerCurso = findViewById(R.id.spinnerCurso);
         btnActualizar = findViewById(R.id.btnActualizar);
         btnCancelar = findViewById(R.id.btnCancelar);
 
-        // 🔹 Base de datos
         databaseHelper = new DatabaseHelper(this);
 
         // 🔹 Obtener datos del Intent
@@ -56,73 +62,76 @@ public class EditApunteActivity extends AppCompatActivity{
         }
 
         apunteId = intent.getIntExtra("apunte_id", -1);
+        cursoIdSeleccionado = intent.getIntExtra("curso_id", -1);
 
         if (apunteId == -1) {
-            Toast.makeText(this, "Error: ID de apunte inválido", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "ID de apunte inválido", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        String titulo = intent.getStringExtra("apunte_titulo");
-        String contenido = intent.getStringExtra("apunte_contenido");
-        String fecha = intent.getStringExtra("apunte_fecha");
-        String curso = intent.getStringExtra("apunte_curso");
+        editTextTitulo.setText(intent.getStringExtra("apunte_titulo"));
+        editTextContenido.setText(intent.getStringExtra("apunte_contenido"));
+        editTextFecha.setText(intent.getStringExtra("apunte_fecha"));
 
-        // 🔹 Mostrar datos actuales
-        if (titulo != null) editTextTitulo.setText(titulo);
-        if (contenido != null) editTextContenido.setText(contenido);
-        if (fecha != null) editTextFecha.setText(fecha);
-        if (curso != null) editTextCurso.setText(curso);
+        // 🔹 Cargar cursos en Spinner
+        cargarCursos();
 
-        // 🔹 Botón actualizar
-        btnActualizar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                updateApunte();
-            }
-        });
-
-        // 🔹 Botón cancelar
-        btnCancelar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
-            }
-        });
+        btnActualizar.setOnClickListener(v -> updateApunte());
+        btnCancelar.setOnClickListener(v -> finish());
     }
 
+    // ================= CARGAR CURSOS =================
+    private void cargarCursos() {
+        listaCursos = databaseHelper.getAllCursos();
+
+        ArrayAdapter<Curso> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                listaCursos
+        );
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerCurso.setAdapter(adapter);
+
+        // 🔹 Seleccionar curso actual
+        for (int i = 0; i < listaCursos.size(); i++) {
+            if (listaCursos.get(i).getId() == cursoIdSeleccionado) {
+                spinnerCurso.setSelection(i);
+                break;
+            }
+        }
+    }
+
+    // ================= ACTUALIZAR APUNTE =================
     private void updateApunte() {
         String titulo = editTextTitulo.getText().toString().trim();
         String contenido = editTextContenido.getText().toString().trim();
         String fecha = editTextFecha.getText().toString().trim();
-        String curso = editTextCurso.getText().toString().trim();
 
-        // 🔹 Validaciones
         if (titulo.isEmpty()) {
             editTextTitulo.setError("El título es obligatorio");
-            editTextTitulo.requestFocus();
             return;
         }
 
         if (contenido.isEmpty()) {
             editTextContenido.setError("El contenido es obligatorio");
-            editTextContenido.requestFocus();
             return;
         }
 
-        if (curso.isEmpty()) {
-            editTextCurso.setError("El curso es obligatorio");
-            editTextCurso.requestFocus();
-            return;
-        }
+        Curso cursoSeleccionado =
+                listaCursos.get(spinnerCurso.getSelectedItemPosition());
 
-        // 🔹 Apunte actualizado
-        Apunte apunte = new Apunte(apunteId, titulo, contenido, fecha, curso);
+        Apunte apunte = new Apunte(
+                apunteId,
+                titulo,
+                contenido,
+                fecha,
+                cursoSeleccionado
+        );
 
-        // 🔹 Actualizar en BD
-        int rowsAffected = databaseHelper.updateApunte(apunte);
+        int rows = databaseHelper.updateApunte(apunte);
 
-        if (rowsAffected > 0) {
+        if (rows > 0) {
             setResult(RESULT_OK);
             Toast.makeText(this, "Apunte actualizado correctamente", Toast.LENGTH_SHORT).show();
             finish();
@@ -139,5 +148,4 @@ public class EditApunteActivity extends AppCompatActivity{
         }
         return super.onOptionsItemSelected(item);
     }
-
 }

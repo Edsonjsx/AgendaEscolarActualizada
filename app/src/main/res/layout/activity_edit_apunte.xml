@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -28,8 +29,8 @@
             android:layout_height="100dp"
             android:layout_gravity="center_horizontal"
             android:src="@android:drawable/ic_menu_edit"
-            android:tint="#3F51B5"
-            android:layout_marginBottom="24dp" />
+            android:layout_marginBottom="24dp"
+            app:tint="#3F51B5" />
 
         <!-- Título del apunte -->
         <TextView
@@ -95,15 +96,12 @@
             android:textSize="14sp"
             android:textColor="#757575" />
 
-        <EditText
-            android:id="@+id/editTextCurso"
+        <Spinner
+            android:id="@+id/spinnerCurso"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Ingrese el curso"
-            android:inputType="text"
-            android:padding="12dp"
-            android:background="@android:drawable/editbox_background"
-            android:layout_marginBottom="24dp" />
+            android:spinnerMode="dropdown"
+            android:layout_marginBottom="12dp" />
 
         <!-- Botones -->
         <LinearLayout

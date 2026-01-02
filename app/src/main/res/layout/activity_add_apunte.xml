@@ -101,17 +101,12 @@
             android:textColor="#757575"
             android:layout_marginBottom="4dp" />
 
-        <EditText
-            android:id="@+id/editTextCurso"
+        <Spinner
+            android:id="@+id/spinnerCurso"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Nombre del curso"
-            android:inputType="textCapWords"
-            android:drawableStart="@android:drawable/ic_menu_agenda"
-            android:drawablePadding="12dp"
-            android:padding="12dp"
-            android:background="@android:drawable/editbox_background"
-            android:layout_marginBottom="24dp" />
+            android:spinnerMode="dropdown"
+            android:layout_marginBottom="12dp" />
 
         <!-- NOTA -->
         <TextView

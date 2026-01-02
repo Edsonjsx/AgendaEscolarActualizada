@@ -1,28 +1,34 @@
 package com.sise.agendaescolar.grupo04.views.apunte;
 
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
-import android.view.MenuItem;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.sise.agendaescolar.grupo04.R;
 import com.sise.agendaescolar.grupo04.database.DatabaseHelper;
 import com.sise.agendaescolar.grupo04.model.Apunte;
+import com.sise.agendaescolar.grupo04.model.Curso;
 
-public class AddApunteActivity extends AppCompatActivity{
+import java.util.List;
+
+public class AddApunteActivity extends AppCompatActivity {
 
     private EditText editTextTitulo;
     private EditText editTextContenido;
     private EditText editTextFecha;
-    private EditText editTextCurso;
+    private Spinner spinnerCurso;
     private Button btnGuardar;
     private Button btnCancelar;
 
     private DatabaseHelper databaseHelper;
+    private List<Curso> listaCursos;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,7 +36,7 @@ public class AddApunteActivity extends AppCompatActivity{
         setContentView(R.layout.activity_add_apunte);
 
         try {
-            // 🔹 Botón volver
+            // 🔙 Botón volver
             if (getSupportActionBar() != null) {
                 getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             }
@@ -39,12 +45,15 @@ public class AddApunteActivity extends AppCompatActivity{
             editTextTitulo = findViewById(R.id.editTextTitulo);
             editTextContenido = findViewById(R.id.editTextContenido);
             editTextFecha = findViewById(R.id.editTextFecha);
-            editTextCurso = findViewById(R.id.editTextCurso);
+            spinnerCurso = findViewById(R.id.spinnerCurso);
             btnGuardar = findViewById(R.id.btnGuardar);
             btnCancelar = findViewById(R.id.btnCancelar);
 
             // 🔹 Base de datos
             databaseHelper = new DatabaseHelper(this);
+
+            // 🔹 Cargar cursos en el Spinner
+            cargarCursos();
 
             // 🔹 Guardar
             btnGuardar.setOnClickListener(new View.OnClickListener() {
@@ -68,12 +77,30 @@ public class AddApunteActivity extends AppCompatActivity{
         }
     }
 
+    // ================== CARGAR CURSOS ==================
+    private void cargarCursos() {
+        listaCursos = databaseHelper.getAllCursos(); // método de tu BD
+
+        if (listaCursos == null || listaCursos.isEmpty()) {
+            Toast.makeText(this, "No hay cursos registrados", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        ArrayAdapter<Curso> adapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                listaCursos
+        );
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerCurso.setAdapter(adapter);
+    }
+
+    // ================== GUARDAR APUNTE ==================
     private void saveApunte() {
         try {
             String titulo = editTextTitulo.getText().toString().trim();
             String contenido = editTextContenido.getText().toString().trim();
             String fecha = editTextFecha.getText().toString().trim();
-            String curso = editTextCurso.getText().toString().trim();
 
             // 🔹 Validaciones
             if (titulo.isEmpty()) {
@@ -88,14 +115,17 @@ public class AddApunteActivity extends AppCompatActivity{
                 return;
             }
 
-            if (curso.isEmpty()) {
-                editTextCurso.setError("El curso es obligatorio");
-                editTextCurso.requestFocus();
+            if (spinnerCurso.getSelectedItemPosition() == -1) {
+                Toast.makeText(this, "Seleccione un curso", Toast.LENGTH_SHORT).show();
                 return;
             }
 
+            // 🔹 Curso seleccionado
+            Curso cursoSeleccionado =
+                    listaCursos.get(spinnerCurso.getSelectedItemPosition());
+
             // 🔹 Crear apunte
-            Apunte apunte = new Apunte(titulo, contenido, fecha, curso);
+            Apunte apunte = new Apunte(titulo, contenido, fecha, cursoSeleccionado);
 
             // 🔹 Guardar en BD
             long id = databaseHelper.addApunte(apunte);
@@ -113,6 +143,7 @@ public class AddApunteActivity extends AppCompatActivity{
         }
     }
 
+    // ================== BOTÓN BACK ==================
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {

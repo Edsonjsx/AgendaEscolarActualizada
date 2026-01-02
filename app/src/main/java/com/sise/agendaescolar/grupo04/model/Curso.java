@@ -54,16 +54,19 @@ public class Curso {
         this.docente = docente;
     }
 
-
+//    @Override
+//    public String toString() {
+//        return "Curso{" +
+//                "id=" + id +
+//                ", nombre='" + nombre + '\'' +
+//                ", descripcion='" + descripcion + '\'' +
+//                ", docente='" + docente + '\'' +
+//                '}';
+//    }
 
     @Override
     public String toString() {
-        return "Curso{" +
-                "id=" + id +
-                ", nombre='" + nombre + '\'' +
-                ", descripcion='" + descripcion + '\'' +
-                ", docente='" + docente + '\'' +
-                '}';
+        return nombre; // 👈 lo que muestra el Spinner
     }
 
 }

@@ -1,24 +1,26 @@
 package com.sise.agendaescolar.grupo04.model;
 
 public class Apunte {
+
     private int id;
     private String titulo;
     private String contenido;
     private String fecha;
-    private String curso;
+
+    private Curso curso;
 
     public Apunte() {
     }
 
-    public Apunte(int id, String titulo, String contenido, String fecha, String curso) {
-        this.id = id;
+    public Apunte(String titulo, String contenido, String fecha, Curso curso) {
         this.titulo = titulo;
         this.contenido = contenido;
         this.fecha = fecha;
         this.curso = curso;
     }
 
-    public Apunte(String titulo, String contenido, String fecha, String curso) {
+    public Apunte(int id, String titulo, String contenido, String fecha, Curso curso) {
+        this.id = id;
         this.titulo = titulo;
         this.contenido = contenido;
         this.fecha = fecha;
@@ -57,11 +59,11 @@ public class Apunte {
         this.fecha = fecha;
     }
 
-    public String getCurso() {
+    public Curso getCurso() {
         return curso;
     }
 
-    public void setCurso(String curso) {
+    public void setCurso(Curso curso) {
         this.curso = curso;
     }
 
@@ -72,7 +74,8 @@ public class Apunte {
                 ", titulo='" + titulo + '\'' +
                 ", contenido='" + contenido + '\'' +
                 ", fecha='" + fecha + '\'' +
-                ", curso='" + curso + '\'' +
+                ", curso=" + (curso != null ? curso.getNombre() : "null") +
                 '}';
     }
+
 }

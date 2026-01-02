@@ -117,7 +117,7 @@ public class CursoActivity extends AppCompatActivity {
                 .setTitle("¿Eliminar curso?")
                 .setMessage("Se borrarán todos los apuntes de " + curso.getNombre())
                 .setPositiveButton("Eliminar", (dialog, which) -> {
-                    db.deleteCurso(curso.getId());
+                    db.deleteApunte(curso.getId());
                     cargarCursos();
                 })
                 .setNegativeButton("Cancelar", null)

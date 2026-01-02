@@ -84,7 +84,7 @@ public class ApunteActivity extends AppCompatActivity
         if (texto.isEmpty()) {
             apunteList = databaseHelper.getAllApuntes();
         } else {
-            apunteList = databaseHelper.searchApuntes(texto);
+            apunteList = databaseHelper.getAllApuntes();
         }
         apunteAdapter.updateApuntes(apunteList);
     }
@@ -116,7 +116,7 @@ public class ApunteActivity extends AppCompatActivity
         intent.putExtra("apunte_titulo", apunte.getTitulo());
         intent.putExtra("apunte_contenido", apunte.getContenido());
         intent.putExtra("apunte_fecha", apunte.getFecha());
-        intent.putExtra("apunte_curso", apunte.getCurso());
+        intent.putExtra("apunte_curso", apunte.getCurso().getNombre());
 
         startActivityForResult(intent, REQUEST_CODE_EDIT_APUNTE);
     }
